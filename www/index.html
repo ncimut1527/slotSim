@@ -2,30 +2,45 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Slot Sim</title>
+<title>Slot Simulator</title>
 
 <style>
 body{
-background:black;
+background:#111;
 color:white;
-text-align:center;
 font-family:sans-serif;
+text-align:center;
+}
+
+.topbar{
+background:#222;
+padding:10px;
 }
 
 .slot{
-font-size:60px;
+font-size:70px;
 margin:20px;
 }
 
 button{
-padding:15px;
-font-size:20px;
+padding:15px 25px;
+font-size:18px;
+margin:5px;
+}
+
+.win{
+color:gold;
+font-size:22px;
 }
 </style>
-
 </head>
 
 <body>
+
+<div class="topbar">
+Player: Rigra<br>
+Saldo: <span id="saldo">1000</span> koin
+</div>
 
 <h1>🎰 SLOT SIM</h1>
 
@@ -34,18 +49,57 @@ font-size:20px;
 </div>
 
 <button onclick="spin()">SPIN</button>
+<button onclick="bonus()">BONUS</button>
+
+<p class="win" id="hasil"></p>
 
 <script>
+
+let saldo=1000;
+
+function update(){
+document.getElementById("saldo").innerText=saldo;
+}
+
 function spin(){
+
+if(saldo<10){
+alert("Koin habis!");
+return;
+}
+
+saldo-=10;
+
 let icons=["🍒","🍋","⭐","💎"];
-let result="";
-
+let result=[];
 for(let i=0;i<3;i++){
-result+=icons[Math.floor(Math.random()*icons.length)]+" ";
+result.push(icons[Math.floor(Math.random()*icons.length)]);
 }
 
-document.getElementById("slot").innerText=result;
+document.getElementById("slot").innerText=result.join(" ");
+
+let win=0;
+
+if(result[0]==result[1] && result[1]==result[2]){
+win=200;
 }
+
+saldo+=win;
+update();
+
+document.getElementById("hasil").innerText=
+win? "MENANG "+win+" koin!" : "Kalah";
+
+}
+
+function bonus(){
+saldo+=50;
+update();
+alert("Bonus +50 koin!");
+}
+
+update();
+
 </script>
 
 </body>
